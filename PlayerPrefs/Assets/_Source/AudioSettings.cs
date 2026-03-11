@@ -52,7 +52,6 @@ public class AudioSettings : MonoBehaviour
     
     private void OnMusicVolumeSliderChanged(float value) =>
         SetMixerVolume(value, music_volume_name);
-    
 
     private void SetMixerVolume(float value, string paramName)
     {
@@ -61,6 +60,7 @@ public class AudioSettings : MonoBehaviour
         audioMixer.SetFloat(paramName, volume);
         PlayerPrefs.SetFloat(paramName, value);
     }
+    
     private float GetVolumeDb(float value) => 
         Mathf.Log10(value) * 20;
     
